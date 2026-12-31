@@ -1,15 +1,17 @@
-import sqlite3
+# Import standard libraries
+import sqlite3 # Database for storing chat messages
 import time
 from pathlib import Path
-from threading import Thread
-from uuid import uuid4
-
+from threading import Thread # Threading for background tasks
+from uuid import uuid4 # Unique identifier for chat sessions
 import streamlit as st
-from ollama import chat
+from ollama import chat # Ollama API for chat functionality
 
+# Set up constants and database path
 MODEL = "qwen3.5:4b"
 DB = Path(__file__).with_name("chats.db")
 
+# Set up Streamlit page configuration and session state
 st.set_page_config(page_title="MyGPT", page_icon="💬")
 state = st.session_state
 state.setdefault("current", uuid4().hex)
